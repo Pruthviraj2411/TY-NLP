@@ -1,78 +1,102 @@
 # TY-NLP
 
-This repository contains Jupyter notebooks and the UCI Wine Quality datasets used for machine learning and natural language processing practical work.
+This repository contains Jupyter notebooks and datasets for Natural Language Processing (NLP) and Machine Learning practical work.
 
-## Added notebook: 35-NLP-8.ipynb
+**Author:** Pruthviraj Vaibhavraj Deshmukh  
+**Roll No:** EN24107035
 
-`35-NLP-8.ipynb` combines the red and white wine datasets, explores the data, and applies hierarchical (agglomerative) clustering:
-
-- Loads `winequality-red.csv` and `winequality-white.csv`
-- Combines both datasets
-- Examines the features and quality distribution
-- Uses `AgglomerativeClustering` with two clusters
-- Compares clusters with the wine quality values
-- Creates a dendrogram
-- Calculates the silhouette score
-
-## Dataset
-
-The data files are located in:
+## Repository Structure
 
 ```text
-wine+quality/
-├── winequality-red.csv
-├── winequality-white.csv
-└── winequality.names
+TY-NLP/
+├── 35-NLP-1.ipynb
+├── 35_NLP_8.ipynb
+├── 35_NLP_9.ipynb
+├── README.md
+└── wine+quality/
+    ├── winequality-red.csv
+    ├── winequality-white.csv
+    └── winequality.names
 ```
+
+## Notebooks
+
+### 1. `35-NLP-1.ipynb` — Text Preprocessing with NLTK
+
+Implements core text preprocessing techniques on a sample NLP corpus:
+
+- Lowercasing and punctuation removal using regular expressions (`re.sub`)
+- Sentence tokenization (`sent_tokenize`)
+- Word tokenization (`TreebankWordTokenizer`, `wordpunct_tokenize`, `word_tokenize`)
+- Stopword removal (`nltk.corpus.stopwords`)
+- Stemming (`PorterStemmer`)
+- Lemmatization (`WordNetLemmatizer`)
+
+### 2. `35_NLP_8.ipynb` — News Classification (AG News)
+
+Classifies news articles from the AG News dataset (`train.csv`, 120,000 samples with `Class Index`, `Title`, and `Description`) into 4 predefined categories:
+
+- Cleans, lowercases, removes English stopwords, and lemmatizes both `Title` and `Description`
+- Extracts features using separate `TfidfVectorizer(max_features=5000)` instances for `Title` and `Description`, combined with `scipy.sparse.hstack`
+- Splits the dataset 80/20 into training (96,000) and test (24,000) sets
+- Trains and evaluates three classifiers with `accuracy_score` and `classification_report`:
+
+| Model | Test Accuracy |
+| :--- | :---: |
+| Logistic Regression | **91.04%** |
+| Multinomial Naive Bayes | 89.80% |
+| Random Forest Classifier | 88.73% |
+
+### 3. `35_NLP_9.ipynb` — Wine Quality Hierarchical Clustering
+
+Combines the red and white UCI Wine Quality datasets (6,497 total samples) and applies agglomerative hierarchical clustering:
+
+- Loads and concatenates `winequality-red.csv` and `winequality-white.csv` (`sep=";"`)
+- Performs basic exploration (`isnull().sum()`, `describe()`, `info()`)
+- Separates feature columns from `quality`
+- Applies `AgglomerativeClustering(n_clusters=2)`
+  - Cluster 0: 3,764 samples (mean quality: `5.86`)
+  - Cluster 1: 2,733 samples (mean quality: `5.76`)
+- Generates a Ward-linkage dendrogram (`scipy.cluster.hierarchy`)
+- Evaluates clustering with silhouette score: **0.4874**
+
+## Datasets
+
+- **UCI Wine Quality (`wine+quality/`):** Included in this repository (`winequality-red.csv`, `winequality-white.csv`, and `winequality.names`).
+- **AG News (`train.csv`):** Not included in this repository. Download the AG News dataset separately and update the CSV path in `35_NLP_8.ipynb` before running.
 
 ## Requirements
 
 - Python 3
 - Jupyter Notebook or JupyterLab
-- pandas
-- numpy
-- scikit-learn
-- scipy
-- matplotlib
+- `pandas`
+- `numpy`
+- `scikit-learn`
+- `scipy`
+- `matplotlib`
+- `seaborn`
+- `nltk`
 
 ## Setup
 
-From the repository directory:
-
 ```bash
-cd /Users/pruthvi/Desktop/TY-NLP
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-python -m pip install jupyter pandas numpy scikit-learn scipy matplotlib
+python -m pip install jupyter pandas numpy scikit-learn scipy matplotlib seaborn nltk
 ```
 
-## Run the notebook
+NLTK resources used in the notebooks are downloaded via `nltk.download(...)` (`punkt`, `stopwords`, `wordnet`, `omw-1.4`).
+
+## Running the Notebooks
 
 ```bash
-cd /Users/pruthvi/Desktop/TY-NLP
 source .venv/bin/activate
 jupyter lab
 ```
 
-Open `35-NLP-8.ipynb` and run all cells from the Jupyter menu.
+Open the desired notebook and run all cells.
 
-## Git commands
-
-Add the new notebook and README:
-
-```bash
-cd /Users/pruthvi/Desktop/TY-NLP
-git add 35-NLP-8.ipynb README.md
-git status
-git commit -m "Add wine quality clustering notebook and README"
-git push
-```
-
-To also include changes to `35-NLP-1.ipynb`, run:
-
-```bash
-git add 35-NLP-1.ipynb
-git commit -m "Update NLP text preprocessing notebook"
-git push
-```
+> **Note:** Check the file paths in the data-loading cells before executing:
+> - `35_NLP_8.ipynb` reads from `/home/admin1/Downloads/train.csv`.
+> - `35_NLP_9.ipynb` reads from `/Users/pruthvi/Desktop/TY-NLP/wine+quality/winequality-red.csv` and `winequality-white.csv`.
