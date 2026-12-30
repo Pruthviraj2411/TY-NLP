@@ -10,6 +10,7 @@ This repository contains Jupyter notebooks and datasets for Natural Language Pro
 ```text
 TY-NLP/
 ├── 35-NLP-1.ipynb
+├── 35_NLP_2.ipynb
 ├── 35_NLP_8.ipynb
 ├── 35_NLP_9.ipynb
 ├── README.md
@@ -32,7 +33,18 @@ Implements core text preprocessing techniques on a sample NLP corpus:
 - Stemming (`PorterStemmer`)
 - Lemmatization (`WordNetLemmatizer`)
 
-### 2. `35_NLP_8.ipynb` — News Classification (AG News)
+### 2. `35_NLP_2.ipynb` — Spell Checking and Correction (Minimum Edit Distance)
+
+Implements the Minimum Edit Distance (Levenshtein distance) algorithm using dynamic programming (`min_edit(str1, str2)`) for spelling correction, using only pure Python (no external libraries or datasets required):
+
+- Constructs an `(m + 1) × (n + 1)` dynamic programming matrix with cost `1` for insertion, deletion, and replacement, and `0` for matching characters
+- Backtracks through the matrix to extract the edit operations (`Match`, `Replace`, `Insert`, `Delete`)
+- Prints the DP matrix, total edit distance, and counts of edit operations
+- Example run (`"adceg"` → `"abcfg"`):
+  - Edit Distance: **2**
+  - Operations: `Replace: 2`, `Insert: 0`, `Delete: 0`
+
+### 3. `35_NLP_8.ipynb` — News Classification (AG News)
 
 Classifies news articles from the AG News dataset (`train.csv`, 120,000 samples with `Class Index`, `Title`, and `Description`) into 4 predefined categories:
 
@@ -47,7 +59,7 @@ Classifies news articles from the AG News dataset (`train.csv`, 120,000 samples 
 | Multinomial Naive Bayes | 89.80% |
 | Random Forest Classifier | 88.73% |
 
-### 3. `35_NLP_9.ipynb` — Wine Quality Hierarchical Clustering
+### 4. `35_NLP_9.ipynb` — Wine Quality Hierarchical Clustering
 
 Combines the red and white UCI Wine Quality datasets (6,497 total samples) and applies agglomerative hierarchical clustering:
 
@@ -100,3 +112,9 @@ Open the desired notebook and run all cells.
 > **Note:** Check the file paths in the data-loading cells before executing:
 > - `35_NLP_8.ipynb` reads from `/home/admin1/Downloads/train.csv`.
 > - `35_NLP_9.ipynb` reads from `/Users/pruthvi/Desktop/TY-NLP/wine+quality/winequality-red.csv` and `winequality-white.csv`.
+
+## Author
+
+- **Name:** Pruthviraj Vaibhavraj Deshmukh
+- **Roll No:** EN24107035
+- **GitHub:** [@Pruthviraj2411](https://github.com/Pruthviraj2411)
