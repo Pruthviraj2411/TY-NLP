@@ -2,8 +2,7 @@
 
 This repository contains Jupyter notebooks and datasets for Natural Language Processing (NLP) and Machine Learning practical work.
 
-**Author:** Pruthviraj Vaibhavraj Deshmukh  
-**Roll No:** EN24107035
+**Author:** Pruthviraj Vaibhavraj Deshmukh
 
 ## Repository Structure
 
@@ -116,5 +115,4 @@ Open the desired notebook and run all cells.
 ## Author
 
 - **Name:** Pruthviraj Vaibhavraj Deshmukh
-- **Roll No:** EN24107035
 - **GitHub:** [@Pruthviraj2411](https://github.com/Pruthviraj2411)
